@@ -378,6 +378,11 @@ export const sorobanRouter = createTRPCRouter({
         );
       } catch (e) {
         handleHorizonServerError(e);
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Failed to read the auction from the contract",
+          cause: e,
+        });
       }
     }),
   updateAuction: publicProcedure
@@ -410,8 +415,15 @@ export const sorobanRouter = createTRPCRouter({
           },
         });
       } catch (e) {
-        console.log(e);
+        console.error("Failed to record bid for auction", input.auctionId, e);
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Failed to record the bid",
+          cause: e,
+        });
       }
+
+      return { success: true };
     }),
   closeAuctionOffChain: publicProcedure
     .input(
@@ -432,8 +444,15 @@ export const sorobanRouter = createTRPCRouter({
           },
         });
       } catch (e) {
-        console.log(e);
+        console.error("Failed to close auction", input.auctionId, e);
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Failed to close the auction",
+          cause: e,
+        });
       }
+
+      return { success: true };
     }),
   submitContractCall: publicProcedure
     .input(

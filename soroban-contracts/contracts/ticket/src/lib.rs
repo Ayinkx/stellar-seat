@@ -1,8 +1,7 @@
 #![no_std]
-use soroban_sdk::{
-    contract, contractimpl, contracttype, log, symbol_short, token, vec, Address, Env, IntoVal,
-    Map, Symbol, Val,
-};
+// The generated contract client has one argument per entry point parameter.
+#![allow(clippy::too_many_arguments)]
+use soroban_sdk::{contract, contractimpl, contracttype, token, Address, Env, Symbol};
 
 #[derive(Clone)]
 #[contracttype]
@@ -42,9 +41,7 @@ pub struct TicketContract;
 
 #[contractimpl]
 impl TicketContract {
-    /// Welcome to Entry•X!
-    ///
-    /// You are initializing a new Ticket Asset Sale.
+    /// Initializes a new ticket asset sale.
     pub fn initialize_sale(
         env: Env,
         issuer: Address,         // Issuer of the ticket Asset
@@ -58,37 +55,37 @@ impl TicketContract {
         unitary_commission: i128, // Commission per unit
         max_units_per_purchase: i128,
     ) {
-        // Require authorization from both issuer and distributor
+        // Require authorization from the distributor
         distributor.require_auth();
 
         // Transfer the tickets from the distributor to the contract address
-        let transfer_quantity = available_units.clone() * 100000;
+        let transfer_quantity = available_units * 100000;
 
         let contract = env.current_contract_address();
-        let asset = token::Client::new(&env, &asset_address.clone());
-        asset.transfer(&distributor.clone(), &contract, &transfer_quantity);
+        let asset = token::Client::new(&env, &asset_address);
+        asset.transfer(&distributor, &contract, &transfer_quantity);
 
         // Initialize the Ticket Asset Sale
         let ticket_sale = TicketSale {
-            issuer: issuer.clone(),
-            distributor: distributor.clone(),
-            asset_code: asset_code.clone(),
+            issuer,
+            distributor,
+            asset_code,
             asset_address: asset_address.clone(),
-            native_address: native_address.clone(),
-            price_per_unit: price_per_unit.clone(),
-            available_units: available_units.clone() / 100,
+            native_address,
+            price_per_unit,
+            available_units: available_units / 100,
         };
 
         let ticket_constraint = TicketConstraint {
-            service_fee: service_fee.clone(),
-            unitary_commission: unitary_commission.clone(),
-            max_units_per_purchase: max_units_per_purchase.clone() / 100,
-            max_units_per_account: (max_units_per_purchase.clone() / 100) * 2,
+            service_fee,
+            unitary_commission,
+            max_units_per_purchase: max_units_per_purchase / 100,
+            max_units_per_account: (max_units_per_purchase / 100) * 2,
         };
 
         let key = DataKey::TicketSale(asset_address.clone());
         env.storage().persistent().set(&key, &ticket_sale);
-        let constraint_key = ConstraintDataKey::TicketConstraint(asset_address.clone());
+        let constraint_key = ConstraintDataKey::TicketConstraint(asset_address);
         env.storage()
             .persistent()
             .set(&constraint_key, &ticket_constraint);
@@ -97,7 +94,6 @@ impl TicketContract {
     pub fn purchase(env: Env, asset_address: Address, amount: i128, buyer: Address) {
         // Require authorization from the buyer
         buyer.require_auth();
-        let contract = env.current_contract_address();
         let ticket_sale: TicketSale = env
             .storage()
             .persistent()
@@ -111,51 +107,41 @@ impl TicketContract {
             .unwrap();
 
         // Compute totals
-        // Price does not have decimal point (o.g. 9999 instead of 99.99)
-        let buyer_service_fee = ticket_constraint.service_fee.clone();
-        let tickets_to_buy = amount.clone() / 100;
-        let buy_amount = (tickets_to_buy.clone() * ticket_sale.price_per_unit.clone())
-            + buyer_service_fee.clone();
+        // Price does not have decimal point (e.g. 9999 instead of 99.99)
+        let buyer_service_fee = ticket_constraint.service_fee;
+        let tickets_to_buy = amount / 100;
+        let buy_amount = (tickets_to_buy * ticket_sale.price_per_unit) + buyer_service_fee;
 
         // Check if the buyer has enough balance
-        let native = token::Client::new(&env, &ticket_sale.native_address.clone());
-        let native_balance = native.balance(&buyer.clone());
+        let native = token::Client::new(&env, &ticket_sale.native_address);
+        let native_balance = native.balance(&buyer);
         if native_balance < buy_amount {
             panic!("Insufficient balance");
         }
 
         // Transfer total purchase amount from buyer to contract
-        let purchase_total = buy_amount.clone() * 100000;
+        let purchase_total = buy_amount * 100000;
         let contract = env.current_contract_address();
-        let xlm = token::Client::new(&env, &ticket_sale.native_address.clone());
-        xlm.transfer(&buyer.clone(), &contract, &purchase_total);
+        let xlm = token::Client::new(&env, &ticket_sale.native_address);
+        xlm.transfer(&buyer, &contract, &purchase_total);
 
         // Commission is saved as percentage (i.e. 100 = 1%)
-        let issuer_commission = ticket_constraint.unitary_commission.clone()
-            * (tickets_to_buy.clone() * ticket_sale.price_per_unit.clone())
+        let issuer_commission = ticket_constraint.unitary_commission
+            * (tickets_to_buy * ticket_sale.price_per_unit)
             / 10000;
-        let distributor_service_fee = ticket_constraint.service_fee.clone();
+        let distributor_service_fee = ticket_constraint.service_fee;
 
         // Transfer commissions from contract to issuer
         let amount_to_issuer =
-            (issuer_commission.clone() + buyer_service_fee + distributor_service_fee.clone())
-                * 100000;
-        xlm.transfer(
-            &contract.clone(),
-            &ticket_sale.issuer.clone(),
-            &amount_to_issuer.clone(),
-        );
+            (issuer_commission + buyer_service_fee + distributor_service_fee) * 100000;
+        xlm.transfer(&contract, &ticket_sale.issuer, &amount_to_issuer);
 
-        // Transfer rest of sale from cnotract to distributor (owner)
+        // Transfer rest of sale from contract to distributor (owner)
         let amount_to_distributor = purchase_total - amount_to_issuer;
-        xlm.transfer(
-            &contract.clone(),
-            &ticket_sale.distributor,
-            &amount_to_distributor,
-        );
+        xlm.transfer(&contract, &ticket_sale.distributor, &amount_to_distributor);
 
         // Transfer Asset from contract to buyer
-        let asset = token::Client::new(&env, &asset_address.clone());
+        let asset = token::Client::new(&env, &asset_address);
         asset.transfer(&contract, &buyer, &(amount * 100000));
     }
 }

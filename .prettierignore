@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+build
+coverage
+soroban-contracts/target
+package-lock.json
+public/images
+.tmp-issues

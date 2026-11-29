@@ -13,7 +13,7 @@ import Head from "next/head";
 import Loading from "~/app/account/components/loading";
 
 // export const metadata: Metadata = {
-//   title: "Entry•X",
+//   title: "StellarSeat",
 //   description: "Decentralized event ticketing platform",
 //   icons: [{ rel: "icon", url: "/favicon.ico" }],
 // };
@@ -24,13 +24,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${GeistSans.variable}`}>
       <Head>
-        <title>Entry•X</title>
+        <title>StellarSeat</title>
         <meta
           name="description"
           content="Decentralized event ticketing platform"
         />
-        <meta property="og:site_name" content="Entry•X" />
-        <meta property="og:title" content="Entry•X" />
+        <meta property="og:site_name" content="StellarSeat" />
+        <meta property="og:title" content="StellarSeat" />
         <meta
           property="og:description"
           content="Decentralized event ticketing platform"

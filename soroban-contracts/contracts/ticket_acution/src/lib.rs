@@ -1,5 +1,7 @@
 #![no_std]
-use soroban_sdk::{contract, contractimpl, contracttype, log, token, Address, Env, Map, Symbol};
+// The generated contract client has one argument per entry point parameter.
+#![allow(clippy::too_many_arguments)]
+use soroban_sdk::{contract, contractimpl, contracttype, token, Address, Env, Map, Symbol};
 
 #[derive(Clone)]
 #[contracttype]
@@ -16,7 +18,7 @@ pub struct Auction {
     native_address: Address,
     starting_price: i128,
     highest_bid: i128,
-    highest_bidder: Option<Address>,
+    highest_bidder: Address, // The owner until the first bid arrives
     end_time: u64,
     quantity: i128,
     event_start_time: u64,
@@ -41,9 +43,7 @@ pub struct TicketAuctionContract;
 
 #[contractimpl]
 impl TicketAuctionContract {
-    /// Welcome to Entry•X!
-    ///
-    /// You are starting an Auction for Assets on your account
+    /// Starts an auction for tickets held by `owner`.
     pub fn start_auction(
         env: Env,
         issuer: Address,
@@ -58,10 +58,9 @@ impl TicketAuctionContract {
         unitary_commission: i128, // Commission per unit
     ) {
         owner.require_auth();
-        let unit_price = starting_price.clone() / quantity.clone();
 
-        // Calculate the auction end time, which is 24 hours before the event start time
-        let auction_end_time = event_start_time.clone() - 86400; // 86400 seconds in 24 hours
+        // The auction ends 24 hours before the event starts.
+        let auction_end_time = event_start_time.saturating_sub(86400);
 
         // Ensure the auction is starting within the allowed time
         let current_time = env.ledger().timestamp();
@@ -70,47 +69,47 @@ impl TicketAuctionContract {
         }
 
         // Transfer the tickets from the owner to the contract address
-        let asset = token::Client::new(&env, &asset_address.clone());
+        let asset = token::Client::new(&env, &asset_address);
         let contract = env.current_contract_address();
-        let transfer_quantity = quantity.clone() * 100000;
-        asset.transfer(&owner.clone(), &contract, &transfer_quantity);
+        let transfer_quantity = quantity * 100000;
+        asset.transfer(&owner, &contract, &transfer_quantity);
 
         // Initialize the auction
         let auction = Auction {
-            issuer: issuer.clone(),
+            issuer,
             owner: owner.clone(),
-            asset_address: asset_address.clone(),
-            native_address: native_address.clone(),
-            starting_price: (starting_price.clone() ^ 100),
+            asset_address,
+            native_address,
+            starting_price,
             highest_bid: 0,
-            highest_bidder: None,
-            quantity: quantity.clone() / 100,
+            highest_bidder: owner,
+            quantity: quantity / 100,
             end_time: auction_end_time,
             event_start_time,
             bids: Map::new(&env),
         };
 
         let auction_constraint = AuctionConstraint {
-            publishing_fee: publishing_fee.clone(),
-            unitary_commission: unitary_commission.clone(),
+            publishing_fee,
+            unitary_commission,
         };
 
         let key = DataKey::Auction(auction_id.clone());
         env.storage().persistent().set(&key, &auction);
-        let constraint_key = ConstraintDataKey::AuctionConstraint(auction_id.clone());
+        let constraint_key = ConstraintDataKey::AuctionConstraint(auction_id);
         env.storage()
             .persistent()
             .set(&constraint_key, &auction_constraint);
     }
 
     pub fn view_auction(env: Env, auction_id: Symbol) -> Auction {
-        let key = DataKey::Auction(auction_id.clone());
+        let key = DataKey::Auction(auction_id);
         env.storage().persistent().get(&key).unwrap()
     }
 
     pub fn place_bid(env: Env, auction_id: Symbol, bidder: Address, bid_amount: i128) {
         bidder.require_auth();
-        let key = DataKey::Auction(auction_id.clone());
+        let key = DataKey::Auction(auction_id);
         let mut auction: Auction = env.storage().persistent().get(&key).unwrap();
         if env.ledger().timestamp() >= auction.end_time {
             panic!("Auction has ended");
@@ -120,26 +119,23 @@ impl TicketAuctionContract {
             panic!("Bid is too low");
         }
 
-        // Put your Money where your mouth is $$$
-        // Transfer the corresponding bid (XLM) from the bidder to the contract address
-        let native_asset = token::Client::new(&env, &auction.native_address.clone());
+        // Transfer the bid from the bidder to the contract address
+        let native_asset = token::Client::new(&env, &auction.native_address);
         let contract = env.current_contract_address();
-        let xlmAmount = bid_amount.clone() * 100000;
-        native_asset.transfer(&bidder.clone(), &contract, &xlmAmount);
+        let xlm_amount = bid_amount * 100000;
+        native_asset.transfer(&bidder, &contract, &xlm_amount);
 
-        // TODO: Transfer the previous highest bid back to the previous highest bidder
-        let previous_highest_bidder = auction.highest_bidder.clone();
-        if previous_highest_bidder.is_some() {
-            let previous_bidder = previous_highest_bidder.unwrap();
-            let previous_bid = auction.highest_bid.clone() * 100000;
-            native_asset.transfer(&contract, &previous_bidder, &previous_bid);
+        // Refund the previous highest bidder
+        let previous_bid = auction.highest_bid * 100000;
+        if previous_bid > 0 && auction.highest_bidder != bidder {
+            native_asset.transfer(&contract, &auction.highest_bidder, &previous_bid);
         }
 
-        auction.highest_bid = bid_amount.clone();
-        auction.highest_bidder = Some(bidder.clone());
-        auction.bids.set(bidder.clone(), bid_amount);
+        auction.highest_bid = bid_amount;
+        auction.highest_bidder = bidder.clone();
+        auction.bids.set(bidder, bid_amount);
 
-        env.storage().persistent().set(&key, &auction)
+        env.storage().persistent().set(&key, &auction);
     }
 
     pub fn close_auction(env: Env, auction_id: Symbol, owner: Address) {
@@ -149,57 +145,48 @@ impl TicketAuctionContract {
         let auction_constraint: AuctionConstraint = env
             .storage()
             .persistent()
-            .get(&ConstraintDataKey::AuctionConstraint(auction_id.clone()))
+            .get(&ConstraintDataKey::AuctionConstraint(auction_id))
             .unwrap();
 
-        // Transfer the tickets from the the contract address to the highest bidder
-        let asset = token::Client::new(&env, &auction.asset_address.clone());
+        // Transfer the tickets from the contract address to the highest bidder
+        let asset = token::Client::new(&env, &auction.asset_address);
         let contract = env.current_contract_address();
         // Transactions are in stroops, so multiply by 10000000 to get the correct amount
-        let asset_quantity = auction.quantity.clone() * 10000000;
+        let asset_quantity = auction.quantity * 10000000;
 
-        // Transfer the tickets to the highest bidder if there is one, otherwise transfer them back to the owner
-        if auction.highest_bidder.is_none() {
-            asset.transfer(&contract, &owner.clone(), &asset_quantity);
+        if auction.highest_bid == 0 {
+            // No bids: return the tickets to the owner
+            asset.transfer(&contract, &auction.owner, &asset_quantity);
         } else {
-            // Consider Reseller's publishing fee and commission
-            let issuer_commission = (auction_constraint.unitary_commission.clone()
-                * auction.highest_bid.clone())
-                / 10000;
+            // Consider reseller's publishing fee and commission
+            let issuer_commission =
+                (auction_constraint.unitary_commission * auction.highest_bid) / 10000;
             let xlm_to_issuer = (auction_constraint.publishing_fee + issuer_commission) * 100000;
-            let xlm_to_owner = (auction.highest_bid.clone() * 100000) - xlm_to_issuer.clone();
+            let xlm_to_owner = (auction.highest_bid * 100000) - xlm_to_issuer;
 
-            let native = token::Client::new(&env, &auction.native_address.clone());
-            // Transfer corresponding XLM from the contract to the issuer
-            native.transfer(&contract, &auction.issuer.clone(), &xlm_to_issuer);
-            // Transfer corresponding XLM from the contract to the owner
-            native.transfer(&contract, &owner.clone(), &xlm_to_owner);
-
-            // Transfer the tickets to the highest bidder
-            let highest_bidder = auction.highest_bidder.clone().unwrap();
-            asset.transfer(&contract, &highest_bidder, &asset_quantity);
+            let native = token::Client::new(&env, &auction.native_address);
+            native.transfer(&contract, &auction.issuer, &xlm_to_issuer);
+            native.transfer(&contract, &auction.owner, &xlm_to_owner);
+            asset.transfer(&contract, &auction.highest_bidder, &asset_quantity);
         }
     }
 
     pub fn cancel_auction(env: Env, auction_id: Symbol, owner: Address) {
         owner.require_auth();
-        let key = DataKey::Auction(auction_id.clone());
+        let key = DataKey::Auction(auction_id);
         let auction: Auction = env.storage().persistent().get(&key).unwrap();
 
-        // Transfer the tickets from the the contract address back to the owner
-        let asset = token::Client::new(&env, &auction.asset_address.clone());
+        // Transfer the tickets from the contract address back to the owner
+        let asset = token::Client::new(&env, &auction.asset_address);
         let contract = env.current_contract_address();
-        // Transactions are in stroops, so multiply by 10000000 to get the correct amount
-        let asset_quantity = auction.quantity.clone() * 10000000;
-        asset.transfer(&contract, &owner.clone(), &asset_quantity);
+        let asset_quantity = auction.quantity * 10000000;
+        asset.transfer(&contract, &auction.owner, &asset_quantity);
 
-        // Transfer the money back to the highest bidder if there is one
-        if auction.highest_bidder.is_none() {
-            // Transfer corresponding XLM from the contract to the highest bidder
-            let highest_bidder = auction.highest_bidder.clone().unwrap();
-            let native = token::Client::new(&env, &auction.native_address.clone());
-            let xlm_quantity = auction.highest_bid.clone() * 10000000;
-            native.transfer(&contract, &highest_bidder, &xlm_quantity);
+        // Refund the highest bid, if there is one
+        let xlm_quantity = auction.highest_bid * 10000000;
+        if xlm_quantity > 0 {
+            let native = token::Client::new(&env, &auction.native_address);
+            native.transfer(&contract, &auction.highest_bidder, &xlm_quantity);
         }
     }
 }

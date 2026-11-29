@@ -17,6 +17,10 @@ jobs:
     name: Web (lint, types, build)
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # next lint loads next.config.js, which validates src/env.js.
+    env:
+      SKIP_ENV_VALIDATION: "1"
+      NEXTAUTH_SECRET: ci-only
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,9 +31,6 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
-        env:
-          SKIP_ENV_VALIDATION: "1"
-          NEXTAUTH_SECRET: ci-only
 
   contracts:
     name: Contracts (Soroban)

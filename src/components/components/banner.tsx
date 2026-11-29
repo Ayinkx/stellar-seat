@@ -1,7 +1,7 @@
 "use client";
 
 import React, { type ReactNode } from "react";
-import { CloseIcon } from "next/dist/client/components/react-dev-overlay/internal/icons/CloseIcon";
+import { X } from "lucide-react";
 import { cn } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
 
@@ -32,20 +32,22 @@ const Banner: React.FC<BannerProps> = ({
 
   return (
     <div
+      role="status"
+      aria-live="polite"
       className={cn(
         `fixed bottom-5 z-50 mx-5 flex flex-col space-y-3 rounded-lg border border-gray-200 bg-white p-6 shadow-lg sm:left-5 sm:mx-auto sm:max-w-sm`,
         className,
       )}
     >
-      <h3 className="flex flex-row justify-between pb-2 text-lg font-semibold">
-        <div className="flex flex-row items-center justify-start gap-1">
+      <div className="flex flex-row justify-between pb-2 text-lg font-semibold">
+        <h3 className="flex flex-row items-center justify-start gap-1">
           {title}
           {TitleIcon}
-        </div>
-        <button onClick={() => setShowBanner(false)}>
-          <CloseIcon />
+        </h3>
+        <button type="button" aria-label="Dismiss" onClick={() => setShowBanner(false)}>
+          <X className="h-5 w-5" />
         </button>
-      </h3>
+      </div>
       {content}
       <div className="mt-2 flex space-x-5">
         <Button

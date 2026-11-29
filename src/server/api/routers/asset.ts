@@ -152,9 +152,6 @@ export const assetsRouter = createTRPCRouter({
           input.xdr,
           Networks.TESTNET,
         );
-        transaction.signatures.forEach((signature) => {
-          console.log("Signature", signature);
-        });
         const transactionResult = await server.submitTransaction(transaction);
 
         if (transactionResult.successful) {

@@ -1,0 +1,14 @@
+StellarSeat
+Copyright 2026 Ayinkx
+
+This product includes software developed as EntryX
+(https://github.com/JoseCToscano/EntryX), Copyright 2024 Jose Toscano,
+licensed under the Apache License, Version 2.0.
+
+Modifications from the original work: the project was renamed to StellarSeat and
+re-branded; the original deployment domain and organization metadata were
+replaced; README and repository metadata were rewritten for this deployment.
+The Soroban contracts, database schema, and application structure are derived
+from the original work.
+
+The original license text is retained in the LICENSE file.

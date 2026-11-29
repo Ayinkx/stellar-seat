@@ -1,0 +1,450 @@
+# Example stellar.toml
+
+NETWORK_PASSPHRASE="Test SDF Network ; September 2015" # Use the testnet passphrase for testing
+VERSION="1.0.0"
+
+# ISSUER INFORMATION
+ORG_NAME="StellarSeat"
+ORG_URL="https://stellar-seat.example.com"
+ORG_LOGO="https://stellar-seat.example.com/stellar-seat-icon.svg"
+ORG_DESCRIPTION="StellarSeat is a decentralized ticketing platform"
+ORG_GITHUB="https://github.com/Ayinkx/stellar-seat"
+
+# ASSET DETAILS
+[[CURRENCIES]]
+code="SEATX10001"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="ENTRY0010002"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX10002"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX10003"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+
+[[CURRENCIES]]
+code="SEATX10004"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX10005"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX10006"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX10007"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX10008"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX10009"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX10010"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX10011"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX10012"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX10013"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20001"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20002"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20003"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+
+[[CURRENCIES]]
+code="SEATX20004"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20005"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20006"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20007"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20008"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20009"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20010"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20011"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20012"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX20013"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Ticket Entry"
+desc="StellarSeat is a decentralized ticketing platform"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATXC0001"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Acoustic Starry Night"
+desc="StellarSeat's ticket for Acoustic Starry Night"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX50001"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Meridian 2024"
+desc="StellarSeat's ticket for Meridian 2024: Early Bird"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX50002"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Meridian 2024"
+desc="StellarSeat's ticket for Meridian 2024: General Access"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX50003"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Meridian 2024"
+desc="StellarSeat's ticket for Meridian 2024: VIP Experience"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX60001"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Blockchain & Beers"
+desc="StellarSeat's ticket for Blockchain & Beers"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+[[CURRENCIES]]
+code="SEATX60002"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Digital Art Fair"
+desc="StellarSeat's ticket for Digital Art Fair: General Access"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000
+
+
+[[CURRENCIES]]
+code="SEATX80001"
+issuer="GCUKFNNR35HDXU5GPFPMVTVWKNHFP7KK2VRWP7PJBZB2RKKXXWLALXIH"
+status="live"
+display_decimals=2
+name="Quantum Computing Conference"
+desc="StellarSeat's ticket for Quantum Computing Conference: 3 Day pass"
+conditions="Decentralized Ticket Entry"
+desc="Decentralized Ticket Entry"
+image="https://stellar-seat.example.com/stellar-seat-icon.svg"
+fixed_number=1000000
+max_number=10000000

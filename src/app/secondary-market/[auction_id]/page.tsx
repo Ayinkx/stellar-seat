@@ -48,6 +48,21 @@ const AuctionCard: React.FC = () => {
     },
   });
 
+  const auctionEndsAt = auction.data?.endsAt
+    ? dayjs(auction.data.endsAt)
+    : undefined;
+  const hasEnded = !!auctionEndsAt && auctionEndsAt.isBefore(dayjs());
+  const remainingLabel = (() => {
+    if (!auctionEndsAt) return "-";
+    if (hasEnded) return "Auction ended";
+    const days = auctionEndsAt.diff(dayjs(), "days");
+    if (days >= 1) return `${days} ${days === 1 ? "day" : "days"}`;
+    const hours = auctionEndsAt.diff(dayjs(), "hours");
+    if (hours >= 1) return `${hours} ${hours === 1 ? "hour" : "hours"}`;
+    const minutes = Math.max(auctionEndsAt.diff(dayjs(), "minutes"), 0);
+    return `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+  })();
+
   const cancelAuction = api.soroban.cancelAuction.useMutation({
     onError: ClientTRPCErrorHandler,
   });
@@ -144,6 +159,9 @@ const AuctionCard: React.FC = () => {
       if (!publicKey) {
         toast.error("Please connect your wallet");
         return;
+      }
+      if (hasEnded) {
+        return toast.error("This auction has ended");
       }
       if (!data.bid) {
         return toast.error("Please enter a bid amount");
@@ -286,10 +304,10 @@ const AuctionCard: React.FC = () => {
                         </div>
                         <div>
                           <div className="text-2xl font-bold">
-                            {dayjs(auction.data.endsAt).diff(dayjs(), "days")}
+                            {remainingLabel}
                           </div>
                           <div className="text-sm text-muted-foreground">
-                            Days Remaining
+                            Time Remaining
                           </div>
                         </div>
                       </div>
@@ -313,11 +331,12 @@ const AuctionCard: React.FC = () => {
                           type="number"
                           placeholder="Enter your bid"
                           className="h-8 flex-1"
-                          disabled={isSigning}
+                          disabled={isSigning || hasEnded}
                         />
                         <Button
                           disabled={
                             isSigning ||
+                            hasEnded ||
                             !Object.hasOwn(trustline, auction.data.asset.code)
                           }
                           type="button"
@@ -339,6 +358,7 @@ const AuctionCard: React.FC = () => {
                           <Button
                             type="button"
                             disabled={
+                              hasEnded ||
                               loading ||
                               submitTransaction.isPending ||
                               addToTrustline.isPending

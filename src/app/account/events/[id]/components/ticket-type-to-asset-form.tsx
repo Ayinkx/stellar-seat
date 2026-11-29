@@ -82,6 +82,7 @@ export const TicketTypeToAssetForm: React.FC<{
 
     if (asset?.id) {
       await updateTicketCategory.mutateAsync({
+        publicKey,
         id: asset.id,
         label: data.label as string,
         totalUnits: Number(data.totalUnits),

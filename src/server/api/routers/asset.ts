@@ -20,8 +20,12 @@ const server = new Horizon.Server("https://horizon-testnet.stellar.org");
 export const assetsRouter = createTRPCRouter({
   getAsset: publicProcedure
     .input(z.object({ id: z.string() }))
-    .query(({ ctx, input }) => {
-      return ctx.db.asset.findUniqueOrThrow({ where: { id: input.id } });
+    .query(async ({ ctx, input }) => {
+      const asset = await ctx.db.asset.findUnique({ where: { id: input.id } });
+      if (!asset) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Asset not found" });
+      }
+      return asset;
     }),
   listForOwner: publicProcedure
     .input(z.object({ eventId: z.string(), publicKey: z.string() }))

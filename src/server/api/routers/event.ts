@@ -68,10 +68,15 @@ export const eventsRouter = createTRPCRouter({
     }),
   get: publicProcedure
     .input(z.object({ id: z.string().min(1) }))
-    .query(({ ctx, input }) => {
-      return ctx.db.event.findUniqueOrThrow({
+    .query(async ({ ctx, input }) => {
+      // Soft-deleted events are filtered here, so a stale link is a 404 rather than a 500.
+      const event = await ctx.db.event.findUnique({
         where: { id: input.id, deletedAt: null },
       });
+      if (!event) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Event not found" });
+      }
+      return event;
     }),
   myTickets: publicProcedure
     .input(

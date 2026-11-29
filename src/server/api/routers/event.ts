@@ -337,6 +337,7 @@ export const eventsRouter = createTRPCRouter({
   updateTicketCategory: publicProcedure
     .input(
       z.object({
+        publicKey: z.string().min(1),
         id: z.string().min(1),
         label: z.string().min(1),
         totalUnits: z.number().min(1),
@@ -347,10 +348,16 @@ export const eventsRouter = createTRPCRouter({
       const asset = await ctx.db.asset.findUniqueOrThrow({
         where: { id: input.id },
       });
+      if (asset.distributor !== input.publicKey) {
+        throw new TRPCError({
+          message: "Only the distributor can update a ticket category",
+          code: "FORBIDDEN",
+        });
+      }
       if (asset.address) {
         throw new TRPCError({
           message: "Asset already tokenized",
-          code: "UNAUTHORIZED",
+          code: "FORBIDDEN",
         });
       }
       return ctx.db.asset.update({

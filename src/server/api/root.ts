@@ -125,10 +125,7 @@ export const appRouter = createTRPCRouter({
     try {
       const server = new Horizon.Server("https://horizon-testnet.stellar.org");
       const parentAccount = await server.loadAccount(env.ISSUER_PUBLIC_KEY); //make sure the parent account exists on ledger
-      console.log(parentAccount);
       const childAccount = Keypair.random(); //generate a random account to create
-      // Log the new account's secret key (make sure to store it securely)
-      console.log("New account secret key:", childAccount.secret());
       //create a transaction object.
       const createAccountTx = new TransactionBuilder(parentAccount, {
         fee: BASE_FEE,
@@ -148,9 +145,8 @@ export const appRouter = createTRPCRouter({
       createAccountTx.sign(Keypair.fromSecret(env.ISSUER_PRIVATE_KEY));
 
       //submit the transaction
-      const txResponse = await server.submitTransaction(createAccountTx);
+      await server.submitTransaction(createAccountTx);
 
-      console.log(txResponse);
       console.log("Created the new account", childAccount.publicKey());
     } catch (e) {
       console.error("ERROR!", e);

@@ -14,7 +14,6 @@ export const env = createEnv({
       .default("development"),
     ISSUER_PUBLIC_KEY: z.string(),
     ISSUER_PRIVATE_KEY: z.string(),
-    CLERK_SECRET_KEY: z.string(),
     DOMAIN: z.string(),
   },
 
@@ -39,7 +38,6 @@ export const env = createEnv({
     NODE_ENV: process.env.NODE_ENV,
     ISSUER_PUBLIC_KEY: process.env.ISSUER_PUBLIC_KEY,
     ISSUER_PRIVATE_KEY: process.env.ISSUER_PRIVATE_KEY,
-    CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY,
     NEXT_PUBLIC_WHATSAPP_NUMBER: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
     NEXT_PUBLIC_ISSUER_PUBLIC_KEY: process.env.NEXT_PUBLIC_ISSUER_PUBLIC_KEY,
   },

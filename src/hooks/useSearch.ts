@@ -36,11 +36,19 @@ export const useSearch = () => {
     router.push(pathname + "?" + createQueryString(name, value));
   }
 
+  // Deleting a filter must remove its key: setting it to "" leaves an empty param that readers still send on.
+  function removeFromSeacrhParams(name: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete(name);
+    router.push(pathname + "?" + params.toString());
+  }
+
   return {
     debouncedSearchTerm,
     searchTerm,
     setSearchTerm,
     searchParams,
     addToSeacrhParams,
+    removeFromSeacrhParams,
   };
 };

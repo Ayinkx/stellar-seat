@@ -35,7 +35,7 @@ export default function Component() {
     searchTerm,
     debouncedSearchTerm,
     setSearchTerm,
-    addToSeacrhParams,
+    removeFromSeacrhParams,
     searchParams,
   } = useSearch();
 
@@ -99,41 +99,40 @@ export default function Component() {
             {searchParams.get("eventId") && (
               <Badge className="mb-2">
                 Filtered by event: {searchParams.get("eventId")!}
-                <span
+                <button
+                  type="button"
+                  aria-label="Remove event filter"
                   className="ml-2 cursor-pointer text-white hover:scale-105"
-                  onClick={() => {
-                    console.log("clearing filter");
-                    addToSeacrhParams("eventId", "");
-                  }}
+                  onClick={() => removeFromSeacrhParams("eventId")}
                 >
-                  x
-                </span>
+                  ×
+                </button>
               </Badge>
             )}
             {filterFromUser && (
               <Badge className="mb-2">
                 My Auctions
-                <span
+                <button
+                  type="button"
+                  aria-label="Remove my auctions filter"
                   className="ml-2 cursor-pointer text-white hover:scale-105"
-                  onClick={() => {
-                    addToSeacrhParams("fromUser", "");
-                  }}
+                  onClick={() => removeFromSeacrhParams("fromUser")}
                 >
-                  x
-                </span>
+                  ×
+                </button>
               </Badge>
             )}
             {filterMyBids && (
               <Badge className="mb-2">
                 Auctions I&apos;ve bid on
-                <span
+                <button
+                  type="button"
+                  aria-label="Remove my bids filter"
                   className="ml-2 cursor-pointer text-white hover:scale-105"
-                  onClick={() => {
-                    addToSeacrhParams("myBids", "");
-                  }}
+                  onClick={() => removeFromSeacrhParams("myBids")}
                 >
-                  x
-                </span>
+                  ×
+                </button>
               </Badge>
             )}
             {auctionItems.data?.length === 0 && <NoAuctions />}

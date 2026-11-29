@@ -142,10 +142,13 @@ export default function Component() {
                   <TciketSkeleton key={i} />
                 ))}
               {auctionItems.data?.map(({ asset, id, ...auction }) => (
-                <Link href={`/secondary-market/${id}`} key={id}>
-                  <Card
-                    key={id}
-                    className="hover:boder-[1.5px] hover:border-gray-400 hover:shadow-gray-300"
+                <Card
+                  key={id}
+                  className="hover:boder-[1.5px] hover:border-gray-400 hover:shadow-gray-300"
+                >
+                  <Link
+                    href={`/secondary-market/${id}`}
+                    aria-label={`View auction: ${asset.event.name}`}
                   >
                     <Image
                       width={300}
@@ -173,7 +176,8 @@ export default function Component() {
                         </span>{" "}
                       </CardDescription>
                     </CardHeader>
-                    <CardContent className="">
+                  </Link>
+                  <CardContent className="">
                       <div className="mb-4 flex flex-col items-start justify-between">
                         <div className="flex items-center justify-between text-sm font-bold text-primary">
                           Current Bid: ${Number(auction.highestBid ?? 0)}
@@ -191,15 +195,15 @@ export default function Component() {
                           remaining
                         </div>
                       </div>
-                      <Button
-                        variant="ghost"
+                      <Button asChild variant="ghost"
                         className="h-8 w-full border-[1px] border-black bg-black text-white hover:bg-white hover:text-black"
                       >
-                        Place Bid
+                        <Link href={`/secondary-market/${id}`} aria-label={`Place a bid on ${asset.event.name}`}>
+                          Place Bid
+                        </Link>
                       </Button>
                     </CardContent>
-                  </Card>
-                </Link>
+                </Card>
               ))}
             </div>
           </div>

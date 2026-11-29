@@ -17,8 +17,7 @@ export default function ListYourTicketsBanner() {
             secondary market and how to list your tickets{" "}
             <Link
               className="text-blue-500 underline"
-              href={"/list-my-tickets"}
-              target="_blank"
+              href={"/how-to-resell"}
             >
               here
             </Link>

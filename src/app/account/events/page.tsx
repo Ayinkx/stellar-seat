@@ -85,7 +85,7 @@ export default function EventsPage() {
                     width={150}
                     height={150}
                     showAttendance
-                    href={`/account/events/#`}
+                    href={`/account/events/${album.id}`}
                   />
                 ))}
               </div>

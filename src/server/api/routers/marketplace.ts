@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 
 import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
 
@@ -73,7 +74,7 @@ export const marketplaceRouter = createTRPCRouter({
   getAuction: publicProcedure
     .input(z.object({ id: z.string().or(z.number()) }))
     .query(async ({ input, ctx }) => {
-      const auctions = await ctx.db.assetAuction.findFirstOrThrow({
+      const auction = await ctx.db.assetAuction.findFirst({
         where: {
           id: Number(input.id),
         },
@@ -85,6 +86,9 @@ export const marketplaceRouter = createTRPCRouter({
           },
         },
       });
-      return auctions;
+      if (!auction) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Auction not found" });
+      }
+      return auction;
     }),
 });

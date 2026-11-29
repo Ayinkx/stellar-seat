@@ -22,16 +22,20 @@ export const stellarOfferRouter = createTRPCRouter({
   offers: publicProcedure
     .input(z.object({ eventId: z.string() }))
     .query(async ({ input, ctx }) => {
-      try {
-        const event = await ctx.db.event.findUniqueOrThrow({
-          where: {
-            id: input.eventId,
-          },
-          include: {
-            Asset: true,
-          },
-        });
+      // Looked up before the try so NOT_FOUND is not rewritten to INTERNAL_SERVER_ERROR.
+      const event = await ctx.db.event.findUnique({
+        where: {
+          id: input.eventId,
+        },
+        include: {
+          Asset: true,
+        },
+      });
+      if (!event) {
+        throw new TRPCError({ code: "NOT_FOUND", message: "Event not found" });
+      }
 
+      try {
         return await Promise.all(
           event.Asset.map(async (asset) => {
             const offers = await server

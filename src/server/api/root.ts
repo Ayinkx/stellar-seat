@@ -1,4 +1,6 @@
 import { postRouter } from "~/server/api/routers/post";
+import { Horizon } from "@stellar/stellar-sdk";
+import { env } from "~/env";
 import {
   createCallerFactory,
   createTRPCRouter,

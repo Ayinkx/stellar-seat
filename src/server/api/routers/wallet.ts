@@ -1,28 +1,20 @@
 import { z } from "zod";
 import crypto from "crypto";
+import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, publicProcedure } from "~/server/api/trpc";
-import {
-  Asset,
-  BASE_FEE,
-  Horizon,
-  Keypair,
-  Networks,
-  Operation,
-  TransactionBuilder,
-} from "@stellar/stellar-sdk";
-
-const standardTimebounds = 300; // 5 minutes for the user to review/sign/submit
-const server = new Horizon.Server("https://horizon-testnet.stellar.org");
 
 export const walletRouter = createTRPCRouter({
-  // Generate a WebAuthn challenge
+  // This endpoint is intentionally fail-closed until WebAuthn challenges,
+  // credential public keys, origins, signatures, and counters are verified
+  // server-side and persisted. A random challenge alone is not authentication.
   generateChallenge: publicProcedure.query(() => {
-    const challenge = crypto.randomBytes(32).toString("hex"); // Random challenge
+    const challenge = crypto.randomBytes(32).toString("hex");
     return { challenge };
   }),
 
-  // Verify the WebAuthn response
-  // Verify the WebAuthn response
+  // Do not accept a passkey assertion without full WebAuthn verification.
+  // Keeping this route explicit makes older clients fail safely instead of
+  // treating arbitrary client input as a successful login.
   verifyWebAuthn: publicProcedure
     .input(
       z.object({
@@ -33,16 +25,11 @@ export const walletRouter = createTRPCRouter({
         publicKey: z.string().optional(),
       }),
     )
-    .mutation(async ({ input }) => {
-      // Perform necessary verification steps:
-      // - Verify the challenge matches
-      // - Verify the signature using the public key associated with the credentialId
-      // - Validate the authenticatorData
-      // Note: Implementing full WebAuthn verification is complex and beyond this example's scope
-
-      // For this example, we'll assume verification passes
-      console.log("Authentication verified on server.");
-
-      return { success: true };
+    .mutation(async () => {
+      throw new TRPCError({
+        code: "UNAUTHORIZED",
+        message:
+          "Passkey sign-in is temporarily unavailable until server-side WebAuthn verification is implemented.",
+      });
     }),
 });

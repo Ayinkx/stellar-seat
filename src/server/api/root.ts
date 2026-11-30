@@ -1,12 +1,3 @@
-import {
-  Networks,
-  Operation,
-  TransactionBuilder,
-  Horizon,
-  Keypair,
-  BASE_FEE,
-  Asset,
-} from "@stellar/stellar-sdk";
 import { postRouter } from "~/server/api/routers/post";
 import {
   createCallerFactory,
@@ -14,7 +5,6 @@ import {
   publicProcedure,
 } from "~/server/api/trpc";
 import { eventsRouter } from "~/server/api/routers/event";
-import { env } from "~/env";
 import { assetsRouter } from "~/server/api/routers/asset";
 import { stellarAccountRouter } from "~/server/api/routers/stellar-account";
 import { stellarOfferRouter } from "~/server/api/routers/stellar-offer";
@@ -22,7 +12,6 @@ import { analyticsRouter } from "~/server/api/routers/analytics";
 import { organizerRouter } from "~/server/api/routers/organizer";
 import { sorobanRouter } from "~/server/api/routers/soroban";
 import { marketplaceRouter } from "~/server/api/routers/marketplace";
-import { handleHorizonServerError } from "~/lib/utils";
 import { z } from "zod";
 import { walletRouter } from "~/server/api/routers/wallet";
 
@@ -88,29 +77,6 @@ export const appRouter = createTRPCRouter({
         },
       });
     }),
-  setDomain: publicProcedure.query(async () => {
-    const domain = "stellar-seat.example.com";
-    const server = new Horizon.Server("https://horizon-testnet.stellar.org");
-    const issuingAccount = Keypair.fromSecret(env.ISSUER_PRIVATE_KEY);
-
-    const account = await server.loadAccount(issuingAccount.publicKey());
-    const transaction = new TransactionBuilder(account, {
-      fee: BASE_FEE,
-      networkPassphrase: Networks.TESTNET,
-    })
-      .addOperation(
-        Operation.setOptions({
-          source: issuingAccount.publicKey(),
-          homeDomain: domain,
-        }),
-      )
-      .setTimeout(100)
-      .build();
-    transaction.sign(issuingAccount);
-    return await server
-      .submitTransaction(transaction)
-      .catch(handleHorizonServerError);
-  }),
   fetchavailability: publicProcedure.query(async () => {
     const server = new Horizon.Server("https://horizon-testnet.stellar.org");
     const av = await server
@@ -118,54 +84,6 @@ export const appRouter = createTRPCRouter({
       .forAccount(env.ISSUER_PUBLIC_KEY)
       .call();
     return av;
-  }),
-  createStellarAccount: publicProcedure.query(async () => {
-    console.log("createStellarAccount");
-    // After you've got your test lumens from friendbot, we can also use that account to create a new account on the ledger.
-    try {
-      const server = new Horizon.Server("https://horizon-testnet.stellar.org");
-      const parentAccount = await server.loadAccount(env.ISSUER_PUBLIC_KEY); //make sure the parent account exists on ledger
-      const childAccount = Keypair.random(); //generate a random account to create
-      //create a transaction object.
-      const createAccountTx = new TransactionBuilder(parentAccount, {
-        fee: BASE_FEE,
-        networkPassphrase: Networks.TESTNET,
-      })
-        //add the create account operation to the createAccountTx transaction.
-        .addOperation(
-          Operation.createAccount({
-            destination: childAccount.publicKey(),
-            startingBalance: "5",
-          }),
-        )
-        .setTimeout(180)
-        .build();
-
-      //sign the transaction with the account that was created from friendbot.
-      createAccountTx.sign(Keypair.fromSecret(env.ISSUER_PRIVATE_KEY));
-
-      //submit the transaction
-      await server.submitTransaction(createAccountTx);
-
-      console.log("Created the new account", childAccount.publicKey());
-    } catch (e) {
-      console.error("ERROR!", e);
-    }
-  }),
-  fundAccount: publicProcedure.query(async () => {
-    try {
-      const response = await fetch(
-        `https://friendbot.stellar.org?addr=${encodeURIComponent(env.ISSUER_PUBLIC_KEY)}`,
-      );
-      response
-        .json()
-        .then((responseJSON) => {
-          console.log("SUCCESS! You have a new account :)\n", responseJSON);
-        })
-        .catch(console.error);
-    } catch (e) {
-      console.error("ERROR!", e);
-    }
   }),
   // getAccountDetails: publicProcedure.query(async () => {
   //   const server = new Horizon.Server("https://horizon-testnet.stellar.org");
@@ -178,44 +96,6 @@ export const appRouter = createTRPCRouter({
   //     console.log("Type:", balance.asset_type, ", Balance:", balance.balance);
   //   });
   // }),
-  createAsset: publicProcedure.query(async () => {
-    console.log("createAsset");
-    const server = new Horizon.Server("https://horizon-testnet.stellar.org");
-    // Load Issuer Account from Horizon
-    const issuerKeypair = Keypair.fromSecret(env.ISSUER_PRIVATE_KEY);
-    const issuerAccount = await server.loadAccount(issuerKeypair.publicKey());
-    // Load Distributor Account from Horizon
-
-    const asset = new Asset("TEST", issuerKeypair.publicKey());
-    console.log(asset);
-    const transaction = new TransactionBuilder(issuerAccount, {
-      fee: BASE_FEE,
-      networkPassphrase: Networks.TESTNET,
-    })
-      // Establish trustline between distributor and asset
-      .addOperation(
-        Operation.changeTrust({
-          asset,
-          source: "GCLQTRLPMITD76LYTZA23E747YO2PEROCUUKT7AJ4V6UDXQAQNOYRERU",
-        }),
-      )
-      .addOperation(
-        Operation.payment({
-          destination:
-            "GCLQTRLPMITD76LYTZA23E747YO2PEROCUUKT7AJ4V6UDXQAQNOYRERU",
-          asset,
-          amount: "1",
-        }),
-      )
-      .setTimeout(30)
-      .build();
-
-    transaction.sign(issuerKeypair);
-    const xdr = transaction.toXDR();
-    const tx = TransactionBuilder.fromXDR(xdr, Networks.TESTNET);
-    const res = await server.submitTransaction(tx);
-    console.log(res);
-  }),
   // sellAsset: publicProcedure.query(async () => {
   //   // Define the asset to sell
   //   const asset = new Asset("TIXALPHA", env.ISSUER_PUBLIC_KEY); // replace with your asset code and issuer public key

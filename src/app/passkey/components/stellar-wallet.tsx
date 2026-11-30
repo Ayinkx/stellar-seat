@@ -4,7 +4,6 @@ import { Keypair } from "@stellar/stellar-sdk";
 import { storeKey } from "~/lib/utils";
 import toast from "react-hot-toast";
 import { Button } from "~/components/ui/button";
-import crypto from "crypto";
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -55,12 +54,6 @@ const StellarWallet: React.FC = () => {
   }> => {
     const keypair = Keypair.random(); // Generate Stellar key pair
     setPublicKey(keypair.publicKey());
-    console.log("Generated Stellar key pair:");
-    console.table({
-      publicKey: keypair.publicKey(),
-      secretKey: keypair.secret(),
-    });
-
     return { publicKey: keypair.publicKey(), secretKey: keypair.secret() };
   };
 
@@ -71,9 +64,7 @@ const StellarWallet: React.FC = () => {
       // Step 2: Register a new passkey using WebAuthn
       const credential = (await navigator.credentials.create({
         publicKey: {
-          challenge: new TextEncoder().encode(
-            crypto.randomBytes(32).toString("hex"),
-          ), // Use the challenge provided by the server
+          challenge: crypto.getRandomValues(new Uint8Array(32)), // Browser Web Crypto; never import Node crypto into a client bundle
           rp: { name: "My Web3 Wallet", id: "stellar-seat.example.com" }, // Relying Party (RP) information
           user: {
             id: new TextEncoder().encode("unique-user-id-base64url"), // Unique user ID (can be user ID from your backend or a randomly generated ID)
@@ -253,7 +244,8 @@ const StellarWallet: React.FC = () => {
       </Card>
       <button
         onClick={async () => {
-          console.table(await createOrImportStellarKey());
+          await createOrImportStellarKey();
+          toast.success("Wallet address generated.");
           // await registerPasskey("secretKey");
         }}
       >

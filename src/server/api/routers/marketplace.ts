@@ -56,6 +56,7 @@ export const marketplaceRouter = createTRPCRouter({
                 contains: input.search,
                 mode: "insensitive",
               },
+              deletedAt: null,
             },
           },
         },

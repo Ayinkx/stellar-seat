@@ -115,11 +115,8 @@ export default function Component() {
   const signAndSubmitTransaction = async (): Promise<void> => {
     const secretKey = await authenticatePasskey(); // Decrypt the Stellar secret key
     const keypair = Keypair.fromSecret(secretKey);
-    console.log("Decrypted Stellar key pair:");
-    console.table({
-      publicKey: keypair.publicKey(),
-      secretKey: keypair.secret(),
-    });
+    // Never print wallet secret material to browser developer tools.
+    console.log("Wallet keypair loaded for local signing.");
   };
 
   const signWithBiometrics = async () => {

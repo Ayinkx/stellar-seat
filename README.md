@@ -1,4 +1,4 @@
-# StellarSeat
+﻿# StellarSeat
 
 **On-chain event ticketing and ticket resale on Stellar.**
 
@@ -51,7 +51,7 @@ public/.well-known/  stellar.toml metadata
 if you want to build or deploy contracts.
 
 ```bash
-git clone https://github.com/Ayinkx/stellar-seat.git
+git clone https://github.com/Stellar-Soroban/stellar-seat.git
 cd stellar-seat
 npm install
 ```
@@ -71,7 +71,7 @@ at startup and at build time; set `SKIP_ENV_VALIDATION=1` to build without a
 database, RPC endpoint, or issuer keys.
 
 Variables are documented inline in `.env.example`. Nothing secret belongs in a
-`NEXT_PUBLIC_*` variable — those are shipped to the browser.
+`NEXT_PUBLIC_*` variable â€” those are shipped to the browser.
 
 ### Run
 
@@ -118,7 +118,7 @@ names the files involved and how to verify the fix. Open a pull request against
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache License 2.0 â€” see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## Acknowledgements
 

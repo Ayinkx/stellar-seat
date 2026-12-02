@@ -79,14 +79,6 @@ export const appRouter = createTRPCRouter({
         },
       });
     }),
-  fetchavailability: publicProcedure.query(async () => {
-    const server = new Horizon.Server("https://horizon-testnet.stellar.org");
-    const av = await server
-      .operations()
-      .forAccount(env.ISSUER_PUBLIC_KEY)
-      .call();
-    return av;
-  }),
   // getAccountDetails: publicProcedure.query(async () => {
   //   const server = new Horizon.Server("https://horizon-testnet.stellar.org");
   //

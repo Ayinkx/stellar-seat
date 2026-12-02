@@ -122,7 +122,3 @@ Apache License 2.0 â€” see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## Acknowledgements
 
-StellarSeat started as a copy of [EntryX](https://github.com/JoseCToscano/EntryX)
-by Jose Toscano, used under the Apache License 2.0. It has been renamed,
-re-branded, stripped of the original deployment domain, and is developed
-independently. See [NOTICE](NOTICE) for the attribution details.

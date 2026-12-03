@@ -39,7 +39,7 @@ export const assetsRouter = createTRPCRouter({
     .input(z.object({ eventId: z.string() }))
     .query(async ({ ctx, input }) => {
       const event = await ctx.db.event.findFirstOrThrow({
-        where: { id: input.eventId },
+        where: { id: input.eventId, deletedAt: null },
         include: {
           Asset: true,
           // Asset: {

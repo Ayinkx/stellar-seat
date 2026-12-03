@@ -11,6 +11,7 @@ export const analyticsRouter = createTRPCRouter({
       const events = await ctx.db.event.findMany({
         where: {
           distributorKey: input.publicKey,
+          deletedAt: null,
         },
         include: {
           Asset: true,

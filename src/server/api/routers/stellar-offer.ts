@@ -26,6 +26,7 @@ export const stellarOfferRouter = createTRPCRouter({
       const event = await ctx.db.event.findUnique({
         where: {
           id: input.eventId,
+          deletedAt: null,
         },
         include: {
           Asset: true,

@@ -382,18 +382,42 @@ export const eventsRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      const asset = await ctx.db.asset.findUniqueOrThrow({
-        where: { id: input.id },
-      });
-      if (asset.distributor !== input.publicKey) {
-        throw new TRPCError({
-          message: "Only the distributor can remove a ticket category",
-          code: "UNAUTHORIZED",
-        });
-      }
-      return ctx.db.asset.delete({
-        where: { id: input.id },
-      });
+      return ctx.db.$transaction(
+        async (tx) => {
+          const asset = await tx.asset.findUniqueOrThrow({
+            where: { id: input.id },
+          });
+          if (asset.distributor !== input.publicKey) {
+            throw new TRPCError({
+              message: "Only the distributor can remove a ticket category",
+              code: "UNAUTHORIZED",
+            });
+          }
+          if (asset.address) {
+            throw new TRPCError({
+              message: "Asset already tokenized and cannot be removed",
+              code: "BAD_REQUEST",
+            });
+          }
+          const auctions = await tx.assetAuction.count({
+            where: { assetId: input.id },
+          });
+          if (auctions > 0) {
+            throw new TRPCError({
+              message: "Asset has auctions and cannot be removed",
+              code: "BAD_REQUEST",
+            });
+          }
+          return tx.asset.delete({
+            where: { id: input.id },
+          });
+        },
+        {
+          // Serializable so an auction inserted after the count cannot survive
+          // to the delete and hit the Restrict foreign key.
+          isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+        },
+      );
     }),
   create: publicProcedure
     .input(

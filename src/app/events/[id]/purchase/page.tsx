@@ -8,6 +8,7 @@ import { MenuBreadcumb } from "~/app/events/components/menu-breadcumb";
 import { api } from "~/trpc/react";
 import { TransactionSteps } from "~/app/events/components/transaction-steps";
 import { Fees } from "~/constants";
+import { formatXlm } from "~/lib/format-xlm";
 import {
   TicketCategoryCard,
   TicketCategorySkeleton,
@@ -241,15 +242,7 @@ export default function Purchase() {
                 </div>
                 <div className="flex items-center justify-between font-medium">
                   <div>Subtotal</div>
-                  <div>
-                    {amount
-                      ? total.toLocaleString("en-US", {
-                          minimumFractionDigits: 5,
-                          maximumFractionDigits: 5,
-                        })
-                      : 0}{" "}
-                    XLM
-                  </div>
+                  <div>{amount ? formatXlm(total) : 0} XLM</div>
                 </div>
                 <Separator />
                 <div className="flex items-center gap-2">

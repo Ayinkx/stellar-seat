@@ -7,6 +7,7 @@ import { type Asset as DBAsset } from "@prisma/client";
 import Image from "next/image";
 import { cn } from "~/lib/utils";
 import { Badge } from "~/components/ui/badge";
+import { formatXlm } from "~/lib/format-xlm";
 
 interface TicketCategoryCardProps {
   category: DBAsset;
@@ -56,11 +57,7 @@ export const TicketCategoryCard: React.FC<TicketCategoryCardProps> = ({
             src={"/icons/stellar-xlm-logo.svg"}
             alt={"Stellar XLM icon"}
           />
-          {Number(category.pricePerUnit).toLocaleString("en-US", {
-            minimumFractionDigits: 2,
-            maximumSignificantDigits: 2,
-          })}{" "}
-          XLM
+          {formatXlm(category.pricePerUnit)} XLM
         </span>
       </div>
     </Card>

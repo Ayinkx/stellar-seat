@@ -2,6 +2,7 @@
 import { Button } from "~/components/ui/button";
 import React from "react";
 import { Badge } from "~/components/ui/badge";
+import { formatXlm } from "~/lib/format-xlm";
 import {
   Card,
   CardHeader,
@@ -193,15 +194,7 @@ export default function Component() {
                         >
                           <div className="font-medium">{category.label}</div>
                           <div className="flex flex-col items-end justify-end">
-                            <div>
-                              {(
-                                Number(category.pricePerUnit) ?? 0
-                              ).toLocaleString("en-US", {
-                                minimumFractionDigits: 5,
-                                maximumFractionDigits: 5,
-                              })}{" "}
-                              XLM
-                            </div>
+                            <div>{formatXlm(category.pricePerUnit)} XLM</div>
                             <div className="text-xs font-light opacity-50">
                               approx. $
                               {fromXLMToUSD(

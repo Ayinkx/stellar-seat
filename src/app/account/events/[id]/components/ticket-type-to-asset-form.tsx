@@ -39,8 +39,6 @@ export const TicketTypeToAssetForm: React.FC<{
       if (onSubmitted) onSubmitted();
       void ctx.asset.list.invalidate({ eventId });
       toast.success("Category saved successfully");
-      // Reload
-      window.location.reload();
     },
     onError: ClientTRPCErrorHandler,
   });
@@ -50,7 +48,6 @@ export const TicketTypeToAssetForm: React.FC<{
       if (onSubmitted) onSubmitted();
       void ctx.asset.list.invalidate({ eventId });
       toast.success("Category updated successfully");
-      window.location.reload();
     },
     onError: ClientTRPCErrorHandler,
   });
@@ -119,14 +116,14 @@ export const TicketTypeToAssetForm: React.FC<{
       setIsLocked(true);
       void ctx.asset.list.invalidate({ eventId });
       toast.success("Assets minted successfully");
-      window.location.reload();
     },
   });
 
   const soroban = api.soroban.submitContractCall.useMutation({
     onSuccess: () => {
+      void ctx.asset.list.invalidate({ eventId });
+      void ctx.event.search.invalidate();
       toast.success("Blockchain updated");
-      window.location.reload();
     },
     onError: ClientTRPCErrorHandler,
   });

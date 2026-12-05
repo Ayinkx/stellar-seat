@@ -97,10 +97,13 @@ const AuctionCard: React.FC = () => {
       onError: (e) => {
         console.error(e);
       },
-      onSuccess: () => {
-        void ctx.stellarAccountRouter.details.invalidate();
+      onSuccess: async () => {
         setReload((t) => !t);
         toast.success("Trustline updated");
+        await Promise.all([
+          ctx.stellarAccountRouter.details.invalidate(),
+          ctx.marketplace.getAuction.invalidate({ id: auction_id as string }),
+        ]);
       },
     });
 
@@ -130,7 +133,6 @@ const AuctionCard: React.FC = () => {
       });
       xdr = await signXDR(xdr);
       await submitTransaction.mutateAsync({ xdr });
-      window.location.reload();
     } catch (e) {
       console.error(e);
     } finally {

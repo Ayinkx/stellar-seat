@@ -60,9 +60,8 @@ export default function Purchase() {
       onSuccess: () => {
         setReload((p) => !p);
         void ctx.stellarAccountRouter.details.invalidate();
-        // Reload
+        void ctx.asset.list.invalidate({ eventId: id as string });
         addToSearchParams({ assetId, amount: amount.toString() });
-        window.location.reload();
         toast.success("Transaction sent to blockchain successfully");
       },
     });

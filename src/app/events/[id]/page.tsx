@@ -214,34 +214,36 @@ export default function Component() {
                       ))}
                     </div>
                     {hasFreighter ? (
-                      <a
-                        href={`/events/${id}/purchase`}
-                        className="w-full bg-black text-white"
+                      <Button
+                        asChild
+                        size="lg"
+                        variant="ghost"
+                        className="group h-8 w-full border-[1px] border-black bg-black text-white hover:bg-white hover:text-black"
                       >
-                        <Button
-                          size="lg"
-                          variant="ghost"
-                          className="group h-8 w-full border-[1px] border-black bg-black text-white hover:bg-white hover:text-black"
+                        <a
+                          href={`/events/${id}/purchase`}
+                          className="w-full bg-black text-white"
                         >
                           {!!myTickets.data?.length
                             ? "Purchase additional Tickets"
                             : "Proceed to ticket selection"}
                           <Icons.expandingArrow className="h-4 w-4" />
-                        </Button>
-                      </a>
+                        </a>
+                      </Button>
                     ) : (
-                      <a
-                        href="https://freighter.app"
-                        target="_blank"
-                        rel="noreferrer"
+                      <Button
+                        asChild
+                        size="lg"
+                        className="w-full bg-black text-white"
                       >
-                        <Button
-                          size="lg"
-                          className="w-full bg-black text-white"
+                        <a
+                          href="https://freighter.app"
+                          target="_blank"
+                          rel="noreferrer"
                         >
                           Connect Wallet
-                        </Button>
-                      </a>
+                        </a>
+                      </Button>
                     )}
                   </div>
                 </CardContent>

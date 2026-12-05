@@ -16,14 +16,13 @@ export default function ConnectYourWallet() {
             Purchasing tickets, listing tickets, and viewing your tickets all
             require a connected wallet.
           </p>
-          <Link href="/wallet">
-            <Button
-              variant="ghost"
-              className="h-8 w-full items-center justify-center border border-black text-center"
-            >
-              Connect Wallet
-            </Button>
-          </Link>
+          <Button
+            asChild
+            variant="ghost"
+            className="h-8 w-full items-center justify-center border border-black text-center"
+          >
+            <Link href="/wallet">Connect Wallet</Link>
+          </Button>
         </>
       }
       buttonText={"Understood"}

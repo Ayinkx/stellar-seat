@@ -47,14 +47,15 @@ export const ConnectWallet: React.FC<ConnectWalletProps> = ({
                       Connect Wallet
                     </Button>
                   ) : (
-                    <Link href="https://www.freighter.app/" target="_blank">
-                      <Button
-                        onClick={connect}
-                        className="h-10 rounded-md border-2 bg-black p-2 text-white hover:bg-white hover:text-black"
-                      >
+                    <Button
+                      asChild
+                      onClick={connect}
+                      className="h-10 rounded-md border-2 bg-black p-2 text-white hover:bg-white hover:text-black"
+                    >
+                      <Link href="https://www.freighter.app/" target="_blank">
                         Install Freighter wallet
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   )}
                 </div>
               </div>

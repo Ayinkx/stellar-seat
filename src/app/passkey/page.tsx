@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useCorbado } from "@corbado/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,12 +12,18 @@ const ProfilePage: React.FC = () => {
   const { loading, isAuthenticated, user, logout } = useCorbado();
   const router = useRouter();
 
+  const signedOut = !loading && (!isAuthenticated || !user);
+
+  useEffect(() => {
+    if (signedOut) router.replace("/passkey/signin");
+  }, [signedOut, router]);
+
   if (loading) {
-    // Render loading state
+    return <div>Loading…</div>;
   }
 
-  if (!isAuthenticated || !user) {
-    // Render not logged in state
+  if (signedOut) {
+    return null;
   }
 
   const onLogout = () => {

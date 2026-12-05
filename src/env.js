@@ -25,6 +25,7 @@ export const env = createEnv({
   client: {
     NEXT_PUBLIC_WHATSAPP_NUMBER: z.string(),
     NEXT_PUBLIC_ISSUER_PUBLIC_KEY: z.string(),
+    NEXT_PUBLIC_CORBADO_PROJECT_ID: z.string(),
   },
 
   /**
@@ -40,6 +41,7 @@ export const env = createEnv({
     ISSUER_PRIVATE_KEY: process.env.ISSUER_PRIVATE_KEY,
     NEXT_PUBLIC_WHATSAPP_NUMBER: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
     NEXT_PUBLIC_ISSUER_PUBLIC_KEY: process.env.NEXT_PUBLIC_ISSUER_PUBLIC_KEY,
+    NEXT_PUBLIC_CORBADO_PROJECT_ID: process.env.NEXT_PUBLIC_CORBADO_PROJECT_ID,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation. This is especially

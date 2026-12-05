@@ -210,12 +210,15 @@ export default function Purchase() {
                 </h3>
                 {/* <p className="text-muted-foreground">Desc...</p> */}
                 <div className="flex w-full items-center justify-end">
-                  <Link href={`/secondary-market?eventId=${id}`}>
-                    <Button className="group w-48 border-[1px] border-black bg-black pl-0 text-sm text-white hover:bg-white hover:text-black">
+                  <Button
+                    asChild
+                    className="group w-48 border-[1px] border-black bg-black pl-0 text-sm text-white hover:bg-white hover:text-black"
+                  >
+                    <Link href={`/secondary-market?eventId=${id}`}>
                       Go to marketplace
                       <Icons.expandingArrow className="ml-2 h-4 w-4" />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </Card>
             </div>
@@ -356,15 +359,19 @@ export default function Purchase() {
                     </Button>
                   )
                 ) : (
-                  <a
-                    href="https://freighter.app"
-                    target="_blank"
-                    rel="noreferrer"
+                  <Button
+                    size="lg"
+                    asChild
+                    className="w-full bg-black text-white"
                   >
-                    <Button size="lg" className="w-full bg-black text-white">
+                    <a
+                      href="https://freighter.app"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       Connect Wallet
-                    </Button>
-                  </a>
+                    </a>
+                  </Button>
                 )}
               </div>
             </CardContent>

@@ -41,12 +41,15 @@ export default function Navbar() {
               {publicKey ? (
                 shortStellarAddress(publicKey)
               ) : (
-                <Link href="/wallet" className="flex items-center">
-                  <Button className="group border-[1px] border-black bg-black px-4 pr-8 text-sm text-white hover:bg-white hover:text-black">
+                <Button
+                  asChild
+                  className="group border-[1px] border-black bg-black px-4 pr-8 text-sm text-white hover:bg-white hover:text-black"
+                >
+                  <Link href="/wallet" className="flex items-center">
                     Connect wallet
                     <Icons.expandingArrow className="" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               )}
               {publicKey && network && (
                 <Badge className="ml-2 border-0 bg-gradient-to-br from-black to-gray-400 py-0.5 text-xs">

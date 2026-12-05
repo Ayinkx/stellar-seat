@@ -47,15 +47,18 @@ export default function Pricing() {
                 </span>{" "}
                 platform.
               </p>
-              <Link href="/events" className="mt-4 pt-4">
+              <div className="mt-4 pt-4">
                 <Button
+                  asChild
                   variant="ghost"
                   className="group h-8 w-full border-[1px] border-black bg-black text-white hover:bg-white hover:text-black"
                 >
-                  Browse events
-                  <Icons.expandingArrow className="ml-2 inline h-4 w-4" />
+                  <Link href="/events">
+                    Browse events
+                    <Icons.expandingArrow className="ml-2 inline h-4 w-4" />
+                  </Link>
                 </Button>
-              </Link>
+              </div>
             </Card>
             <Card className="flex flex-col space-y-4 rounded-lg bg-card p-6">
               <h2 className="text-2xl font-bold">For Event Organizers</h2>
@@ -83,25 +86,31 @@ export default function Pricing() {
                 fee is fixed and goes to platform maintenance and development.
               </p>
               {!!isPartner.data ? (
-                <Link href="/account" className="mt-4 pt-4">
+                <div className="mt-4 pt-4">
                   <Button
+                    asChild
                     variant="ghost"
                     className="group h-8 w-full border-[1px] border-black bg-black text-white hover:bg-white hover:text-black"
                   >
-                    Go to dashboard
-                    <Icons.expandingArrow className="ml-2 inline h-4 w-4" />
+                    <Link href="/account">
+                      Go to dashboard
+                      <Icons.expandingArrow className="ml-2 inline h-4 w-4" />
+                    </Link>
                   </Button>
-                </Link>
+                </div>
               ) : (
-                <Link href="/account?joinWaitlist=true" className="mt-4 pt-4">
+                <div className="mt-4 pt-4">
                   <Button
+                    asChild
                     variant="ghost"
                     className="group h-8 w-full border-[1px] border-black bg-black text-white hover:bg-white hover:text-black"
                   >
-                    Request access
-                    <Icons.expandingArrow className="ml-2 inline h-4 w-4" />
+                    <Link href="/account?joinWaitlist=true">
+                      Request access
+                      <Icons.expandingArrow className="ml-2 inline h-4 w-4" />
+                    </Link>
                   </Button>
-                </Link>
+                </div>
               )}
             </Card>
             <Card className="flex flex-col space-y-4 rounded-lg bg-card p-6">
@@ -129,15 +138,18 @@ export default function Pricing() {
               <p className="text-sm text-muted-foreground">
                 Buyers won&apos;t pay any service fee for auctioned tickets
               </p>
-              <Link href="/how-to-resell" className="mt-4 pt-4">
+              <div className="mt-4 pt-4">
                 <Button
+                  asChild
                   variant="ghost"
                   className="group h-8 w-full border-[1px] border-black bg-black text-white hover:bg-white hover:text-black"
                 >
-                  Learn more
-                  <Icons.expandingArrow className="ml-2 inline h-4 w-4" />
+                  <Link href="/how-to-resell">
+                    Learn more
+                    <Icons.expandingArrow className="ml-2 inline h-4 w-4" />
+                  </Link>
                 </Button>
-              </Link>
+              </div>
             </Card>
           </div>
         </div>

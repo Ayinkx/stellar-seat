@@ -16,33 +16,35 @@ export function Sidebar({ className }: { className?: string }) {
             Discover
           </h2>
           <div className="space-y-1">
-            <Link href="/events">
-              <Button
-                variant="ghost"
-                className={cn(
-                  "h-8 w-full justify-start",
-                  pathname === "/events" &&
-                    "text-primary-500 border-primary-500 bg-muted",
-                )}
-              >
+            <Button
+              asChild
+              variant="ghost"
+              className={cn(
+                "h-8 w-full justify-start",
+                pathname === "/events" &&
+                  "text-primary-500 border-primary-500 bg-muted",
+              )}
+            >
+              <Link href="/events">
                 <Icons.browseGrid className="mx-2 h-4 w-4" />
                 Browse
-              </Button>
-            </Link>
-            <Link href="/secondary-market">
-              <Button
-                variant="ghost"
-                className={cn(
-                  "h-8 w-full justify-start",
-                  pathname === "/secondary-market" &&
-                    sarchParams.get("fromUser") !== "true" &&
-                    "text-primary-500 border-primary-500 bg-muted",
-                )}
-              >
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="ghost"
+              className={cn(
+                "h-8 w-full justify-start",
+                pathname === "/secondary-market" &&
+                  sarchParams.get("fromUser") !== "true" &&
+                  "text-primary-500 border-primary-500 bg-muted",
+              )}
+            >
+              <Link href="/secondary-market">
                 <Icons.market className="mx-2 h-4 w-4" />
                 Secondary Market
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
         <div className="px-3 py-2">
@@ -50,51 +52,54 @@ export function Sidebar({ className }: { className?: string }) {
             My Account
           </h2>
           <div className="space-y-1">
-            <Link href="/my-tickets">
-              <Button
-                variant="ghost"
-                className={cn(
-                  "h-8 w-full justify-start",
-                  pathname === "/my-tickets" &&
-                    "text-primary-500 border-primary-500 bg-muted",
-                )}
-              >
+            <Button
+              asChild
+              variant="ghost"
+              className={cn(
+                "h-8 w-full justify-start",
+                pathname === "/my-tickets" &&
+                  "text-primary-500 border-primary-500 bg-muted",
+              )}
+            >
+              <Link href="/my-tickets">
                 <Icons.ticket className="mx-2 h-4 w-4" />
                 Tickets
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
           <div className="space-y-1">
-            <Link href="/wallet">
-              <Button
-                variant="ghost"
-                className={cn(
-                  "h-8 w-full justify-start",
-                  pathname === "/wallet" &&
-                    "text-primary-500 border-primary-500 bg-muted",
-                )}
-              >
+            <Button
+              asChild
+              variant="ghost"
+              className={cn(
+                "h-8 w-full justify-start",
+                pathname === "/wallet" &&
+                  "text-primary-500 border-primary-500 bg-muted",
+              )}
+            >
+              <Link href="/wallet">
                 <Icons.wallet className="mx-2 h-4 w-4" />
                 Wallet
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
           <div className="space-y-1">
-            <Link href="/secondary-market?fromUser=true">
-              <Button
-                variant="ghost"
-                className={cn(
-                  "h-8 w-full justify-start",
-                  pathname === "/secondary-market" &&
-                    sarchParams.has("fromUser") &&
-                    sarchParams.get("fromUser") === "true" &&
-                    "text-primary-500 border-primary-500 bg-muted",
-                )}
-              >
+            <Button
+              asChild
+              variant="ghost"
+              className={cn(
+                "h-8 w-full justify-start",
+                pathname === "/secondary-market" &&
+                  sarchParams.has("fromUser") &&
+                  sarchParams.get("fromUser") === "true" &&
+                  "text-primary-500 border-primary-500 bg-muted",
+              )}
+            >
+              <Link href="/secondary-market?fromUser=true">
                 <Icons.TwoCoins className="mx-2 h-4 w-4" />
                 My Auctions
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
         <div className="px-3 py-2">
@@ -102,34 +107,36 @@ export function Sidebar({ className }: { className?: string }) {
             Partner Program
           </h2>
           <div className="space-y-1">
-            <Link href="/account">
-              <Button
-                variant="ghost"
-                className={cn(
-                  "h-8 w-full justify-start",
-                  pathname === "/account" &&
-                    "text-primary-500 border-primary-500 bg-muted",
-                )}
-              >
+            <Button
+              asChild
+              variant="ghost"
+              className={cn(
+                "h-8 w-full justify-start",
+                pathname === "/account" &&
+                  "text-primary-500 border-primary-500 bg-muted",
+              )}
+            >
+              <Link href="/account">
                 <Icons.creditCard className="mx-2 h-4 w-4" />
                 Partner Dashboard
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
           <div className="space-y-1">
-            <Link href="/account/events">
-              <Button
-                variant="ghost"
-                className={cn(
-                  "h-8 w-full justify-start",
-                  pathname === "/account/events" &&
-                    "text-primary-500 border-primary-500 bg-muted",
-                )}
-              >
+            <Button
+              asChild
+              variant="ghost"
+              className={cn(
+                "h-8 w-full justify-start",
+                pathname === "/account/events" &&
+                  "text-primary-500 border-primary-500 bg-muted",
+              )}
+            >
+              <Link href="/account/events">
                 <Icons.browseGrid className="mx-2 h-4 w-4" />
                 My Events
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </div>

@@ -43,11 +43,12 @@ export default function EventsPage() {
                 </p>
               </div>
               <div className="ml-auto mr-4 flex items-center gap-2">
-                <Link href="/account/events/new">
-                  <Button className="h-10 rounded-md border-[1px] border-black bg-black px-2 text-white hover:bg-white hover:text-black">
-                    Create New Event
-                  </Button>
-                </Link>
+                <Button
+                  asChild
+                  className="h-10 rounded-md border-[1px] border-black bg-black px-2 text-white hover:bg-white hover:text-black"
+                >
+                  <Link href="/account/events/new">Create New Event</Link>
+                </Button>
               </div>
             </div>
             <Separator className="my-4" />
